@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { formatDistanceToNow } from 'date-fns';
+import PropTypes from 'prop-types';
 
 function Task({ task, onToggle, onDelete, onEdit }) {
   const [isEditing, setIsEditing] = useState(false);
@@ -12,7 +14,9 @@ function Task({ task, onToggle, onDelete, onEdit }) {
   }
 
   return (
-    <li className={`${task.completed ? 'completed' : ''} ${isEditing ? 'editing' : ''}`}>
+    <li
+      className={`${task.completed ? 'completed' : ''} ${isEditing ? 'editing' : ''}`}
+    >
       <div className="view">
         <input
           className="toggle"
@@ -23,6 +27,9 @@ function Task({ task, onToggle, onDelete, onEdit }) {
 
         <label>
           <span className="description">{task.title}</span>
+          <span className="created">
+            created {formatDistanceToNow(new Date(task.createdAt))} ago
+          </span>
         </label>
 
         <button
@@ -30,7 +37,6 @@ function Task({ task, onToggle, onDelete, onEdit }) {
           onClick={() => setIsEditing(true)}
         ></button>
 
-      
         <button
           className="icon icon-destroy"
           onClick={() => onDelete(task.id)}
@@ -46,5 +52,23 @@ function Task({ task, onToggle, onDelete, onEdit }) {
     </li>
   );
 }
+
+Task.propTypes = {
+  task: PropTypes.shape({
+    id: PropTypes.number.isRequired,
+    title: PropTypes.string.isRequired,
+    completed: PropTypes.bool.isRequired,
+    createdAt: PropTypes.number.isRequired,
+  }).isRequired,
+  onToggle: PropTypes.func,
+  onDelete: PropTypes.func,
+  onEdit: PropTypes.func,
+};
+
+Task.defaultProps = {
+  onToggle: () => {},
+  onDelete: () => {},
+  onEdit: () => {},
+};
 
 export default Task;

@@ -18,20 +18,27 @@ const initialTasks = [
 ]
 
 function App() {
-  const [tasks, setTasks] = useState(initialTasks);
+  const [tasks, setTasks] = useState(() =>
+  initialTasks.map(task => ({
+    ...task,
+    createdAt: Date.now()
+  }))
+);
+
   const [filter, setFilter] = useState("all");
 
   // Add task
   function addTask(title) {
-    setTasks([
-      ...tasks,
-      {
-        id: Date.now(),
-        title,
-        completed: false
-      }
-    ]);
-  }
+  setTasks([
+    ...tasks,
+    {
+      id: Date.now(),
+      title,
+      completed: false,
+      createdAt: Date.now()
+    }
+  ]);
+}
 
   // Toggle task
   function toggleTask(id) {

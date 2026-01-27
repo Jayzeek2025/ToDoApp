@@ -1,4 +1,6 @@
 import TaskFilter from './TaskFilter.jsx';
+import PropTypes from 'prop-types';
+
 
 function Footer({ tasks, onClearCompleted, filter, setFilter }) {
   const remaining = tasks.filter(task => !task.completed).length;
@@ -20,5 +22,18 @@ function Footer({ tasks, onClearCompleted, filter, setFilter }) {
     </footer>
   );
 }
+
+Footer.propTypes = {
+  tasks: PropTypes.array.isRequired,
+  onClearCompleted: PropTypes.func,
+  filter: PropTypes.string,
+  setFilter: PropTypes.func,
+};
+
+Footer.defaultProps = {
+  onClearCompleted: () => {},
+  filter: 'all',
+  setFilter: () => {},
+};
 
 export default Footer;

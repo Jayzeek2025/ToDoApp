@@ -1,14 +1,15 @@
-import { useState } from "react";
+import { useState } from 'react';
+import PropTypes from 'prop-types';
 
 function NewTaskForm({ onAdd }) {
-  const [value, setValue] = useState("");
+  const [value, setValue] = useState('');
 
   function handleSubmit(e) {
     e.preventDefault();
     if (!value.trim()) return;
 
     onAdd(value);
-    setValue("");
+    setValue('');
   }
 
   return (
@@ -23,5 +24,13 @@ function NewTaskForm({ onAdd }) {
     </form>
   );
 }
+
+NewTaskForm.propTypes = {
+  onAdd: PropTypes.func,
+};
+
+NewTaskForm.defaultProps = {
+  onAdd: () => {},
+};
 
 export default NewTaskForm;
